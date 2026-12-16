@@ -86,12 +86,18 @@ aside {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 10;
 }
+.side-top {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 2px;
+}
 .logo {
   display: flex; align-items: center; gap: 10px;
   font-weight: 650; font-size: 17px; letter-spacing: -0.01em;
   padding: 4px 8px;
+  flex: 1;
 }
 .logo svg { width: 28px; height: 28px; }
+#closeSide { display: none; }
 
 .new {
   display: flex; align-items: center; gap: 8px;
@@ -390,7 +396,8 @@ input[type=range] { accent-color: var(--acc); }
   }
   aside.open { transform: translateX(0); }
   #menu { display: grid; }
-  .chips { grid-template-columns: 1fr; }
+  #closeSide { display: grid; }
+  .chips { display: none; }
   header { padding: 12px 14px; }
 }
 
@@ -421,7 +428,10 @@ input[type=range] { accent-color: var(--acc); }
 </svg>
 
 <aside id="side">
-  <div class="logo"><svg><use href="#i-mark"/></svg>Meridian</div>
+  <div class="side-top">
+    <div class="logo"><svg><use href="#i-mark"/></svg>Meridian</div>
+    <button class="ib" id="closeSide" aria-label="Close sidebar"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
   <button class="new" id="new"><svg class="i"><use href="#i-plus"/></svg>New chat</button>
   <nav class="hist" id="hist" aria-label="Chat history"></nav>
   <div class="foot">
@@ -589,6 +599,7 @@ $('#save').onclick=()=>{st={model:$('#sModel').value,temperature:+$('#sTemp').va
 $('#clearAll').onclick=()=>{if(confirm('Delete all saved chats? This cannot be undone.')){if(busy)stop();chats=[];cur=null;save();dlg.close();draw()}};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('#menu').onclick=()=>$('#side').classList.toggle('open');
+$('#closeSide').onclick=()=>$('#side').classList.remove('open');
 draw();
 </script>
 </body>
