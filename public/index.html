@@ -482,7 +482,7 @@ input[type=range] { accent-color: var(--acc); }
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let chats=store.get('mr.chats',[]),cur=null,busy=false,ctrl=null;
 let st={model:'openai/gpt-oss-120b',temperature:0.7,system:'You are Meridian, a clear and helpful assistant. Be concise and accurate.',...store.get('mr.settings',{})};
 const save=()=>store.set('mr.chats',chats);
