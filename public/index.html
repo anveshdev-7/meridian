@@ -101,7 +101,6 @@ $('#hist').onclick=e=>{
 $('#new').onclick=()=>{if(busy)stop();cur=null;draw();$('#side').classList.remove('open');$('#in').focus()};
 
 /* chat view */
-const SUG=[['Explain a concept','How does public-key cryptography work, in plain terms?'],['Write code','Write a Python function that merges overlapping intervals.'],['Draft a message','Draft a polite email asking a client for a payment update.'],['Plan something','Help me plan a three-day study schedule for an exam.']];
 function msgHTML(m,i,last){
  const isA=m.role==='assistant';
  const body=isA?(m.content?md(m.content):(m.error?'':'<span class="dots"><i></i><i></i><i></i></span>')):esc(m.content);
@@ -112,7 +111,7 @@ function draw(){
  $('#ttl').textContent=cur?cur.title:'New chat';
  const sc=$('#scroll');
  if(!cur||!cur.messages.length){
-  sc.innerHTML=`<div class="hero"><div class="wrap"><h1>Ask anything. <span>Get a clear answer.</span></h1><p>Meridian helps you write, code, learn and think through problems. Pick a starting point or type your own question.</p><div class="chips">${SUG.map((s,i)=>`<button class="chip" data-s="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div></div></div>`;
+  sc.innerHTML=`<div class="hero"><div class="wrap"><h1>Ask anything. <span>Get a clear answer.</span></h1>
  }else{
   sc.innerHTML='<div class="wrap">'+cur.messages.map((m,i)=>msgHTML(m,i,i===cur.messages.length-1)).join('')+'</div>';
   sc.scrollTop=sc.scrollHeight;
@@ -124,7 +123,6 @@ function btn(){
  $('#go').setAttribute('aria-label',busy?'Stop':'Send');
 }
 $('#scroll').onclick=e=>{
- const s=e.target.closest('[data-s]');if(s)return send(SUG[s.dataset.s][1]);
  const c=e.target.closest('[data-copy]');
  if(c){navigator.clipboard?.writeText(cur.messages[c.dataset.copy].content);c.innerHTML=ic('check');setTimeout(()=>c.innerHTML=ic('copy'),1200)}
 };
