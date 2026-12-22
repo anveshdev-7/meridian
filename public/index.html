@@ -111,7 +111,7 @@ function draw(){
  $('#ttl').textContent=cur?cur.title:'New chat';
  const sc=$('#scroll');
  if(!cur||!cur.messages.length){
-  sc.innerHTML=`<div class="hero"><div class="wrap"><h1>Ask anything. <span>Get a clear answer.</span></h1>
+  sc.innerHTML=`<div class="hero"><div class="wrap"><h1>Ask anything. <span>Get a clear answer.</span></h1></div></div>`;
  }else{
   sc.innerHTML='<div class="wrap">'+cur.messages.map((m,i)=>msgHTML(m,i,i===cur.messages.length-1)).join('')+'</div>';
   sc.scrollTop=sc.scrollHeight;
